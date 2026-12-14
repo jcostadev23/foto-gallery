@@ -69,6 +69,11 @@ def index():
     return render_template("index.html", max_upload_mb=MAX_UPLOAD_MB)
 
 
+@app.get("/healthz")
+def healthcheck():
+    return jsonify(status="ok")
+
+
 @app.get("/api/media")
 def list_media():
     items = []

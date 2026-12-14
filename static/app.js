@@ -1,7 +1,6 @@
 const gallery = document.querySelector("#gallery");
 const count = document.querySelector("#media-count");
 const fileInput = document.querySelector("#file-input");
-const uploadStatus = document.querySelector("#upload-status");
 const notice = document.querySelector("#notice");
 const viewer = document.querySelector("#viewer");
 const viewerStage = document.querySelector("#viewer-stage");
@@ -119,8 +118,8 @@ function stepViewer(direction) {
 async function uploadFiles(files) {
   const selected = [...files];
   if (!selected.length) return;
-  notice.hidden = true;
-  uploadStatus.textContent = `Adding ${selected.length} ${selected.length === 1 ? "memory" : "memories"}…`;
+  notice.textContent = `Adding ${selected.length} ${selected.length === 1 ? "memory" : "memories"}…`;
+  notice.hidden = false;
   const formData = new FormData();
   selected.forEach((file) => formData.append("files", file));
   try {
@@ -131,6 +130,7 @@ async function uploadFiles(files) {
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "Upload failed.");
     await loadMemories();
+    notice.hidden = true;
     const uploaded = result.uploaded.length;
     const rejected = result.rejected?.length || 0;
     const message = rejected

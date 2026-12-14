@@ -4,7 +4,7 @@ services:
     container_name: family-gallery
     restart: unless-stopped
     ports:
-      - "${GALLERY_BIND:-0.0.0.0}:${GALLERY_PORT:-8080}:8000"
+      - "127.0.0.1:8081:8000"
     environment:
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-512}
       MEDIA_DIR: /app/media

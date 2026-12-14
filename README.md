@@ -7,7 +7,7 @@ A small, self-hosted gallery for family photos and videos. Upload from the brows
 1. Install Docker Engine or Docker Desktop with the Compose plugin on your family server.
 2. In this directory, create the storage folder and ensure its owner matches the user ID and group ID configured in `compose.yaml` (defaults: `1000:1000`). For example, on a Linux server, set `PUID` and `PGID` in a `.env` file to the IDs of the account that should own uploads, then make `./media` writable by that account.
 3. Start the service with `docker compose up -d --build`.
-4. Open `http://SERVER_ADDRESS:8080` from your home network. To use a different port, set `GALLERY_PORT` in `.env`.
+4. Open `http://127.0.0.1:8081` on this server. The service binds to localhost by default. To use a different port, set `GALLERY_PORT` in `.env`.
 
 The default maximum request size is 512 MB. Set `MAX_UPLOAD_MB` in `.env` to adjust it. A single upload request may contain multiple files, but the combined request must fit this limit.
 
@@ -17,7 +17,7 @@ All uploaded files are stored under `./media` on the host. Back up that folder r
 
 ## Security and privacy
 
-This app is designed for a trusted home network and currently has no user accounts or authentication. Do not expose port 8080 directly to the public internet. If remote access is needed, put it behind a VPN or an authenticated reverse proxy, use HTTPS, and restrict access to family members. Keep Docker and the host up to date. The app accepts common image/video extensions only; supported playback depends on the browser and codec.
+This app is designed for a trusted home network and currently has no user accounts or authentication. By default it is only accessible at `127.0.0.1:8081` and should not be exposed directly to the public internet. If remote access is needed, put it behind a VPN or an authenticated reverse proxy, use HTTPS, and restrict access to family members. Keep Docker and the host up to date. The app accepts common image/video extensions only; supported playback depends on the browser and codec.
 
 ## Development
 

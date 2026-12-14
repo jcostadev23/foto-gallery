@@ -6,6 +6,8 @@ const viewer = document.querySelector("#viewer");
 const viewerStage = document.querySelector("#viewer-stage");
 const toast = document.querySelector("#toast");
 const dropOverlay = document.querySelector("#drop-overlay");
+const galleryRoot = document.querySelector('meta[name="gallery-root"]').content;
+const galleryUrl = (path) => `${galleryRoot}${path}`;
 let memories = [];
 let activeIndex = 0;
 let newestFirst = true;
@@ -21,7 +23,7 @@ function showToast(message) {
 
 async function loadMemories() {
   try {
-    const response = await fetch("/api/media");
+    const response = await fetch(galleryUrl("/api/media"));
     if (!response.ok) throw new Error("Could not load the gallery.");
     memories = await response.json();
     if (!newestFirst) memories.reverse();
@@ -123,7 +125,7 @@ async function uploadFiles(files) {
   const formData = new FormData();
   selected.forEach((file) => formData.append("files", file));
   try {
-    const response = await fetch("/api/upload", {
+    const response = await fetch(galleryUrl("/api/upload"), {
       method: "POST",
       body: formData,
     });
@@ -153,9 +155,10 @@ async function deleteCurrentMemory() {
   )
     return;
   try {
-    const response = await fetch(`/api/media/${encodeURIComponent(item.id)}`, {
-      method: "DELETE",
-    });
+    const response = await fetch(
+      galleryUrl(`/api/media/${encodeURIComponent(item.id)}`),
+      { method: "DELETE" },
+    );
     if (!response.ok) throw new Error("Could not delete this memory.");
     memories.splice(activeIndex, 1);
     if (!memories.length) closeViewer();

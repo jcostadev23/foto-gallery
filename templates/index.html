@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f5f2" />
+    <meta name="gallery-root" content="{{ request.script_root }}" />
     <title>Our little corner — family gallery</title>
     <link
       rel="stylesheet"
@@ -14,7 +15,10 @@
   <body>
     <div class="page-shell">
       <header class="topbar">
-        <a class="wordmark" href="/" aria-label="Family gallery home"
+        <a
+          class="wordmark"
+          href="{{ url_for('index') }}"
+          aria-label="Family gallery home"
           ><span class="brand-mark">✳</span> Our private family space</a
         >
         <div class="topbar-note">

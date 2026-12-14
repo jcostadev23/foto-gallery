@@ -11,6 +11,10 @@ A small, self-hosted gallery for family photos and videos. Upload from the brows
 
 The default maximum request size is 512 MB. Set `MAX_UPLOAD_MB` in `.env` to adjust it. A single upload request may contain multiple files, but the combined request must fit this limit. If using a reverse proxy, configure its request-body limit to at least this size.
 
+### Reverse proxy under a path prefix
+
+To serve the gallery at a subpath such as `/photo-gallery/`, configure the proxy to strip that prefix before forwarding requests to the app and to send `X-Forwarded-Prefix: /photo-gallery`. Forward requests for the page, `/static/`, `/api/`, and `/media/` through that same prefix. The app uses the forwarded prefix when generating asset, API, and media URLs.
+
 ## Storage and backups
 
 All uploaded files are stored under `./media` on the host. Back up that folder regularly to another disk or storage location. Deleting a memory in the gallery permanently deletes its file from that folder; it does not go to a recycle bin.
@@ -23,7 +27,7 @@ This app has no user accounts or authentication, and gallery users can upload an
 
 - `docker compose ps` should show a port mapping from the selected host port (default `8081`) to container port `8000`, and health status `healthy`.
 - If a proxy shows `502`, check `docker compose logs family-gallery` and verify the proxy upstream points to the host's published port. Gunicorn listens on port `8000` inside the container.
-- If the page loads without styling or behavior, check that `/static/style.css` and `/static/app.js` return HTTP `200` through the same address used to open the page. A reverse proxy must forward `/static/` and the API paths as well as `/`.
+- If the page loads without styling or behavior, check that the static files return HTTP `200` through the same address used to open the page. A reverse proxy must forward `/static/` and the API and media paths as well as `/`; for a path-prefix deployment, see the proxy setup above.
 - Rebuild after pulling changes with `docker compose up -d --build`.
 
 ## Development

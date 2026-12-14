@@ -4,7 +4,16 @@ import shutil
 import uuid
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, render_template, request, send_from_directory
+from flask import (
+    Flask,
+    abort,
+    jsonify,
+    render_template,
+    request,
+    send_from_directory,
+    url_for,
+)
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 BASE_DIR = Path(__file__).resolve().parent
 MEDIA_DIR = Path(os.environ.get("MEDIA_DIR", BASE_DIR / "media")).resolve()
@@ -29,6 +38,7 @@ MAX_UPLOAD_MB = read_upload_limit()
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
+app.wsgi_app = ProxyFix(app.wsgi_app, x_prefix=1)
 
 
 def safe_original_name(filename):
@@ -99,7 +109,7 @@ def list_media():
                 "id": path.name,
                 "name": match.group(1) or "Untitled",
                 "type": "video" if extension in VIDEO_EXTENSIONS else "image",
-                "url": f"/media/{path.name}",
+                "url": url_for("serve_media", filename=path.name),
                 "size": stat.st_size,
                 "modified": stat.st_mtime,
             }

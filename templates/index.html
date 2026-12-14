@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f2" />
+    <title>Our little corner — family gallery</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Family gallery home"
+          ><span class="brand-mark">✳</span> Our private family space</a
+        >
+        <div class="topbar-note">
+          <button class="button button-primary upload-trigger" type="button">
+            <span aria-hidden="true">＋</span> Add memories
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="memories" aria-labelledby="memories-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Collected with love</p>
+              <h2 id="memories-title">
+                Your memories <span class="count" id="media-count">0</span>
+              </h2>
+            </div>
+            <input
+              id="file-input"
+              type="file"
+              accept="image/*,video/*,.heic,.mov,.m4v,.ogv"
+              multiple
+              hidden
+            />
+          </div>
+
+          <div class="toolbar">
+            <button
+              class="sort-button"
+              id="sort-button"
+              type="button"
+              aria-label="Change sort order"
+            >
+              Newest first <span aria-hidden="true">⌄</span>
+            </button>
+          </div>
+          <div class="gallery" id="gallery" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon">✳</div>
+            <h3>Your story starts here</h3>
+            <p>
+              Use Add memories above to upload a few favorite photos or videos.
+            </p>
+          </div>
+          <p class="notice" id="notice" role="status" hidden></p>
+        </section>
+      </main>
+
+      <footer>
+        <span>Made for the moments that matter.</span
+        ><span class="footer-heart">♥</span>
+      </footer>
+    </div>
+
+    <div
+      class="viewer"
+      id="viewer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Memory viewer"
+      hidden
+    >
+      <button
+        class="viewer-close"
+        id="viewer-close"
+        type="button"
+        aria-label="Close viewer"
+      >
+        ×
+      </button>
+      <button
+        class="viewer-arrow viewer-prev"
+        id="viewer-prev"
+        type="button"
+        aria-label="Previous memory"
+      >
+        ‹
+      </button>
+      <div class="viewer-stage" id="viewer-stage"></div>
+      <button
+        class="viewer-arrow viewer-next"
+        id="viewer-next"
+        type="button"
+        aria-label="Next memory"
+      >
+        ›
+      </button>
+      <div class="viewer-footer">
+        <div>
+          <strong id="viewer-name"></strong><span id="viewer-position"></span>
+        </div>
+        <button class="delete-button" id="viewer-delete" type="button">
+          <span aria-hidden="true">⌫</span> Delete memory
+        </button>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="drop-overlay" id="drop-overlay">
+      <div>
+        <span>✦</span><strong>Drop your memories here</strong
+        ><small>Photos and videos welcome</small>
+      </div>
+    </div>
+  </body>
+</html>
